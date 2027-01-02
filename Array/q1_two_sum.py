@@ -3,13 +3,13 @@ from typing import List
 
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        prevMap = {}
+        prev = {}
 
         for i,n in enumerate(nums):
-            diff = target - n
-            if diff in prevMap:
-                return [prevMap[diff], i]
-            prevMap[n] = i
+            rest = target - n
+            if rest in prev:
+                return [prev[rest],i]
+            prev[n] = i
 
         return
 
